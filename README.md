@@ -1,20 +1,21 @@
 # Mission Control CLI Demo
 
-This app doesn't actually do anything. It's meant as a sample/reference for [ConsoleAppFramework](https://github.com/Cysharp/ConsoleAppFramework), showcasing commands, arguments, options, subcommands etc. Check out the ConsoleAppFramework repo for more info, but some of the key reasons I prefer it for CLI apps:
+This app doesn't actually do anything. It's meant as a sample/reference for [DotMake.CommandLine](https://github.com/dotmake-build/command-line), showcasing commands, arguments, options, subcommands etc. Check out the DotMake.CommandLine repo for more info, but some of the key reasons I prefer it for CLI apps:
 - It's fast
 - It supports idiomatic dependency injection
-- It's NativeAOT-compatible
-- POSIX-style conventions (not fully compliant)
+- It's NativeAOT-compatible  
+- POSIX-style conventions
 
 ## Key Framework Features Demonstrated
 
-- **Command-based structure**: Each operation (`launch`, `status`, `abort`) is a separate class decorated with `[Command]` attributes
-- **Automatic command-line parsing**: Parameters are automatically mapped to method arguments with support for:
-  - Required params: `destination` in Launch command
-  - Optional params with defaults: `missionName = "Voyager 1"` in Launch command
-  - Boolean flags: `verbose` in Status command, `force` in Abort command
-- **Built-in help text**: XML documentation comments are automatically converted to help messages and option aliases
-- **Dependency injection**: See `TelemetryService` injection in Status command
+- **Command-based structure**: Each operation (`launch`, `status`, `abort`) is a separate class decorated with `[CliCommand]` attributes
+- **Automatic command-line parsing**: Parameters are automatically mapped to properties with support for:
+  - Required arguments: `Destination` in Launch command
+  - Optional options with defaults: `MissionName = "Voyager 1"` in Launch command
+  - Boolean flags: `Verbose` in Status command, `Force` in Abort command
+- **Built-in help text**: XML documentation comments are automatically converted to help messages and option descriptions
+- **Dependency injection**: See `ITelemetryService` injection in Status command via constructor
+- **Hierarchical commands**: Status command has subcommands (systems, crew) that are only shown when you drill down
 
 ## Quick Start
 
@@ -22,12 +23,12 @@ This app doesn't actually do anything. It's meant as a sample/reference for [Con
 # See default help screen
 dotnet run
 
-# Launch to Mars with 3 crew members
-dotnet run -- launch -d mars -c 3
+# Launch to Mars with 3 crew members  
+dotnet run -- launch mars --name "Mars Explorer" --crew 3
 
 # Check engine status (verbose)
-dotnet run -- status systems -s engines -v
+dotnet run -- status systems engines --verbose
 
 # Force abort without confirmation
-dotnet run -- abort -f
+dotnet run -- abort --force
 ```

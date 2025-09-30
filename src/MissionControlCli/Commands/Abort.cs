@@ -1,17 +1,22 @@
-using ConsoleAppFramework;
+using DotMake.CommandLine;
 
 namespace MissionControlCli.Commands;
 
+/// <summary>
+/// Abort current mission
+/// </summary>
+[CliCommand(Name = "abort", Description = "Abort current mission", Parent = typeof(RootCommand))]
 public class Abort
 {
     /// <summary>
-    /// Abort current mission
+    /// Skip confirmation
     /// </summary>
-    /// <param name="force">-f, Skip confirmation</param>
-    [Command("abort")]
-    public async Task Execute(bool force)
+    [CliOption(Name = "--force", Alias = "-f", Description = "Skip confirmation")]
+    public bool Force { get; set; } = false;
+
+    public async Task RunAsync()
     {
-        if (!force)
+        if (!Force)
         {
             Console.Write("Are you sure you want to abort the mission? (y/N): ");
             var response = Console.ReadLine()?.ToLower();

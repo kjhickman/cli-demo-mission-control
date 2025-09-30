@@ -1,30 +1,70 @@
-using ConsoleAppFramework;
+using DotMake.CommandLine;
 using MissionControlCli.Services;
 
 namespace MissionControlCli.Commands;
 
-public class Status(ITelemetryService telemetry)
+/// <summary>
+/// Check status of various systems
+/// </summary>
+[CliCommand(Name = "status", Description = "Check status of various systems", Parent = typeof(RootCommand))]
+public class Status
 {
+    public void Run()
+    {
+        Console.WriteLine("Please specify a subcommand: systems or crew");
+        Console.WriteLine("Use --help to see available options");
+    }
+    
     /// <summary>
     /// Check spacecraft systems
     /// </summary>
-    /// <param name="system">-s, System to check (engines/life-support/comms)</param>
-    /// <param name="verbose">-v, Show detailed information</param>
-    [Command("systems")]
-    public async Task Systems([Argument]string system, bool verbose = false)
+    [CliCommand(Name = "systems", Description = "Check spacecraft systems", Parent = typeof(Status))]
+    public class Systems
     {
-        Console.WriteLine($"Fetching telemetry for {system} systems...");
-        var status = await telemetry.GetSystemStatus(system, verbose);
-        Console.WriteLine(status);
+        private readonly ITelemetryService _telemetry;
+
+        public Systems(ITelemetryService telemetry)
+        {
+            _telemetry = telemetry;
+        }
+
+        /// <summary>
+        /// System to check (engines/life-support/comms)
+        /// </summary>
+        [CliArgument(Description = "System to check (engines/life-support/comms)")]
+        public string System { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Show detailed information
+        /// </summary>
+        [CliOption(Name = "--verbose", Alias = "-v", Description = "Show detailed information")]
+        public bool Verbose { get; set; } = false;
+
+        public async Task RunAsync()
+        {
+            Console.WriteLine($"Fetching telemetry for {System} systems...");
+            var status = await _telemetry.GetSystemStatus(System, Verbose);
+            Console.WriteLine(status);
+        }
     }
     
     /// <summary>
     /// Check crew status
     /// </summary>
-    [Command("crew")]
-    public async Task Crew()
+    [CliCommand(Name = "crew", Description = "Check crew status", Parent = typeof(Status))]
+    public class Crew
     {
-        var status = await telemetry.GetCrewStatus();
-        Console.WriteLine(status);
+        private readonly ITelemetryService _telemetry;
+
+        public Crew(ITelemetryService telemetry)
+        {
+            _telemetry = telemetry;
+        }
+
+        public async Task RunAsync()
+        {
+            var status = await _telemetry.GetCrewStatus();
+            Console.WriteLine(status);
+        }
     }
 }
