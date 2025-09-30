@@ -6,6 +6,8 @@ This app doesn't actually do anything. It's meant as a sample/reference for [Dot
 - It's NativeAOT-compatible  
 - POSIX-style conventions
 
+Check out the other branches to see implementations for ConsoleAppFramework, DotMake.CommandLine and more as I find ones I want to try.
+
 ## Key Framework Features Demonstrated
 
 - **Command-based structure**: Each operation (`launch`, `status`, `abort`) is a separate class decorated with `[CliCommand]` attributes
