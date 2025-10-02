@@ -13,10 +13,11 @@ Check out the other branches to see implementations for ConsoleAppFramework, Dot
 
 ## Key Framework Features Demonstrated
 
-- **Command-based structure**: Each operation (`launch`, `status`, `abort`) is implemented as a separate `Command` object
+- **Command-based structure**: Each operation (`launch`, `status`, `abort`) is implemented as a separate command class in the `/Commands` folder
+- **Clean architecture**: Commands implement the `ICommand` interface and are organized in separate files
 - **Automatic command-line parsing**: Parameters are automatically parsed with support for:
   - Required arguments: `destination` in Launch command
-  - Optional options with defaults: `--name "Voyager 1"` in Launch command
+  - Optional options with defaults: `--name "Voyager 1"` in Launch command  
   - Boolean flags: `--verbose` in Status command, `--force` in Abort command
 - **Built-in help text**: Descriptions are automatically converted to help messages and option descriptions
 - **Dependency injection**: See `ITelemetryService` injection in Status command via service provider
