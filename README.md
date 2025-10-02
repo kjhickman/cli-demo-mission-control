@@ -1,23 +1,27 @@
 # Mission Control CLI Demo
 
-This app doesn't actually do anything. It's meant as a sample/reference for [DotMake.CommandLine](https://github.com/dotmake-build/command-line), showcasing commands, arguments, options, subcommands etc. Check out the DotMake.CommandLine repo for more info, but some of the key reasons I prefer it for CLI apps:
-- It's fast
-- It supports idiomatic dependency injection
-- It's NativeAOT-compatible  
+This app doesn't actually do anything. It's meant as a sample/reference for [System.CommandLine](https://github.com/dotnet/command-line-api), showcasing commands, arguments, options, subcommands etc. This implementation has been converted from DotMake.CommandLine to use the base System.CommandLine library directly for better performance and lower-level control.
+
+Key benefits of System.CommandLine:
+- High performance and AOT-compatible
 - POSIX-style conventions
+- Rich built-in features (tab completion, help generation, etc.)
+- Direct control over the command-line parsing pipeline
+- Flexible dependency injection integration
 
 Check out the other branches to see implementations for ConsoleAppFramework, DotMake.CommandLine and more as I find ones I want to try.
 
 ## Key Framework Features Demonstrated
 
-- **Command-based structure**: Each operation (`launch`, `status`, `abort`) is a separate class decorated with `[CliCommand]` attributes
-- **Automatic command-line parsing**: Parameters are automatically mapped to properties with support for:
-  - Required arguments: `Destination` in Launch command
-  - Optional options with defaults: `MissionName = "Voyager 1"` in Launch command
-  - Boolean flags: `Verbose` in Status command, `Force` in Abort command
-- **Built-in help text**: XML documentation comments are automatically converted to help messages and option descriptions
-- **Dependency injection**: See `ITelemetryService` injection in Status command via constructor
+- **Command-based structure**: Each operation (`launch`, `status`, `abort`) is implemented as a separate `Command` object
+- **Automatic command-line parsing**: Parameters are automatically parsed with support for:
+  - Required arguments: `destination` in Launch command
+  - Optional options with defaults: `--name "Voyager 1"` in Launch command
+  - Boolean flags: `--verbose` in Status command, `--force` in Abort command
+- **Built-in help text**: Descriptions are automatically converted to help messages and option descriptions
+- **Dependency injection**: See `ITelemetryService` injection in Status command via service provider
 - **Hierarchical commands**: Status command has subcommands (systems, crew) that are only shown when you drill down
+- **Async support**: Commands can be async and return Task for long-running operations
 
 ## Quick Start
 
