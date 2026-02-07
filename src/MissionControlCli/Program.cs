@@ -1,11 +1,8 @@
-﻿using DotMake.CommandLine;
-using Microsoft.Extensions.DependencyInjection;
+using DotMake.CommandLine;
 using MissionControlCli.Commands;
-using MissionControlCli.Services;
+using MissionControlCli;
 
-Cli.Ext.ConfigureServices(services =>
-{
-    services.AddSingleton<ITelemetryService, TelemetryService>();
-});
+var container = new Container();
+Cli.Ext.SetServiceProvider(container);
 
 Cli.Run<RootCommand>(args);

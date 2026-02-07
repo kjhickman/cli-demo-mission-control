@@ -42,7 +42,8 @@ public class Status
 
         public async Task RunAsync()
         {
-            Console.WriteLine($"Fetching telemetry for {System} systems...");
+            var target = string.IsNullOrWhiteSpace(System) ? "systems" : System;
+            Console.WriteLine($"Fetching telemetry for {target}...");
             var status = await _telemetry.GetSystemStatus(System, Verbose);
             Console.WriteLine(status);
         }
